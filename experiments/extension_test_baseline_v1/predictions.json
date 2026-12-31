@@ -1,0 +1,278 @@
+[
+  {
+    "trial_id": "0c14832f-94d6-401b-8749-2e326ecacfc3",
+    "scenario_id": "EXT-01",
+    "expected_causes": [
+      "cause_inventory_intermittent_error",
+      "cause_payment_latency"
+    ],
+    "prediction": {
+      "model_name": "MicroserviceRCA_SixCause_RF",
+      "detected_causes": [
+        "cause_inventory_intermittent_error"
+      ],
+      "cause_predictions": {
+        "cause_inventory_error": {
+          "probability": 0.0,
+          "threshold": 0.95,
+          "detected": false
+        },
+        "cause_inventory_intermittent_error": {
+          "probability": 0.9972791011103062,
+          "threshold": 0.81,
+          "detected": true
+        },
+        "cause_inventory_latency": {
+          "probability": 0.0,
+          "threshold": 0.45,
+          "detected": false
+        },
+        "cause_payment_error": {
+          "probability": 0.0,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_intermittent_error": {
+          "probability": 0.01405261214220064,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_latency": {
+          "probability": 0.44945636359586877,
+          "threshold": 0.5,
+          "detected": false
+        }
+      }
+    }
+  },
+  {
+    "trial_id": "b0e89989-bea2-43ae-8bd0-358f2eb39111",
+    "scenario_id": "EXT-02",
+    "expected_causes": [
+      "cause_inventory_intermittent_error",
+      "cause_payment_latency"
+    ],
+    "prediction": {
+      "model_name": "MicroserviceRCA_SixCause_RF",
+      "detected_causes": [
+        "cause_inventory_intermittent_error"
+      ],
+      "cause_predictions": {
+        "cause_inventory_error": {
+          "probability": 0.0,
+          "threshold": 0.95,
+          "detected": false
+        },
+        "cause_inventory_intermittent_error": {
+          "probability": 0.9922791011103061,
+          "threshold": 0.81,
+          "detected": true
+        },
+        "cause_inventory_latency": {
+          "probability": 0.0,
+          "threshold": 0.45,
+          "detected": false
+        },
+        "cause_payment_error": {
+          "probability": 0.0,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_intermittent_error": {
+          "probability": 0.028404313445701476,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_latency": {
+          "probability": 0.22553213526978186,
+          "threshold": 0.5,
+          "detected": false
+        }
+      }
+    }
+  },
+  {
+    "trial_id": "3e9ffcb7-5452-4da2-bfe9-e11d6bebd659",
+    "scenario_id": "EXT-03",
+    "expected_causes": [
+      "cause_inventory_intermittent_error",
+      "cause_payment_latency"
+    ],
+    "prediction": {
+      "model_name": "MicroserviceRCA_SixCause_RF",
+      "detected_causes": [
+        "cause_inventory_intermittent_error"
+      ],
+      "cause_predictions": {
+        "cause_inventory_error": {
+          "probability": 0.0,
+          "threshold": 0.95,
+          "detected": false
+        },
+        "cause_inventory_intermittent_error": {
+          "probability": 0.987373226852737,
+          "threshold": 0.81,
+          "detected": true
+        },
+        "cause_inventory_latency": {
+          "probability": 0.0,
+          "threshold": 0.45,
+          "detected": false
+        },
+        "cause_payment_error": {
+          "probability": 0.0,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_intermittent_error": {
+          "probability": 0.03090431344570148,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_latency": {
+          "probability": 0.218922546228686,
+          "threshold": 0.5,
+          "detected": false
+        }
+      }
+    }
+  },
+  {
+    "trial_id": "fbd9a3a7-90ff-476a-813e-ad6793f71521",
+    "scenario_id": "EXT-01",
+    "expected_causes": [
+      "cause_inventory_intermittent_error",
+      "cause_payment_latency"
+    ],
+    "prediction": {
+      "model_name": "MicroserviceRCA_SixCause_RF",
+      "detected_causes": [
+        "cause_inventory_intermittent_error"
+      ],
+      "cause_predictions": {
+        "cause_inventory_error": {
+          "probability": 0.0,
+          "threshold": 0.95,
+          "detected": false
+        },
+        "cause_inventory_intermittent_error": {
+          "probability": 0.9972791011103062,
+          "threshold": 0.81,
+          "detected": true
+        },
+        "cause_inventory_latency": {
+          "probability": 0.0,
+          "threshold": 0.45,
+          "detected": false
+        },
+        "cause_payment_error": {
+          "probability": 0.0,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_intermittent_error": {
+          "probability": 0.008283004606348336,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_latency": {
+          "probability": 0.46562210525738623,
+          "threshold": 0.5,
+          "detected": false
+        }
+      }
+    }
+  },
+  {
+    "trial_id": "a7de7e11-9d85-47f7-8479-7d48acadb99b",
+    "scenario_id": "EXT-03",
+    "expected_causes": [
+      "cause_inventory_intermittent_error",
+      "cause_payment_latency"
+    ],
+    "prediction": {
+      "model_name": "MicroserviceRCA_SixCause_RF",
+      "detected_causes": [
+        "cause_inventory_intermittent_error"
+      ],
+      "cause_predictions": {
+        "cause_inventory_error": {
+          "probability": 0.0,
+          "threshold": 0.95,
+          "detected": false
+        },
+        "cause_inventory_intermittent_error": {
+          "probability": 0.9910747225792327,
+          "threshold": 0.81,
+          "detected": true
+        },
+        "cause_inventory_latency": {
+          "probability": 0.0,
+          "threshold": 0.45,
+          "detected": false
+        },
+        "cause_payment_error": {
+          "probability": 0.0,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_intermittent_error": {
+          "probability": 0.026034371249169682,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_latency": {
+          "probability": 0.22206040150720238,
+          "threshold": 0.5,
+          "detected": false
+        }
+      }
+    }
+  },
+  {
+    "trial_id": "ec5127ec-b573-4523-b554-345b13f40fd0",
+    "scenario_id": "EXT-02",
+    "expected_causes": [
+      "cause_inventory_intermittent_error",
+      "cause_payment_latency"
+    ],
+    "prediction": {
+      "model_name": "MicroserviceRCA_SixCause_RF",
+      "detected_causes": [
+        "cause_inventory_intermittent_error"
+      ],
+      "cause_predictions": {
+        "cause_inventory_error": {
+          "probability": 0.0,
+          "threshold": 0.95,
+          "detected": false
+        },
+        "cause_inventory_intermittent_error": {
+          "probability": 0.9947791011103061,
+          "threshold": 0.81,
+          "detected": true
+        },
+        "cause_inventory_latency": {
+          "probability": 0.0,
+          "threshold": 0.45,
+          "detected": false
+        },
+        "cause_payment_error": {
+          "probability": 0.0,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_intermittent_error": {
+          "probability": 0.010080707786560348,
+          "threshold": 0.75,
+          "detected": false
+        },
+        "cause_payment_latency": {
+          "probability": 0.2383767067289689,
+          "threshold": 0.5,
+          "detected": false
+        }
+      }
+    }
+  }
+]

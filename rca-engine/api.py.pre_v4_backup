@@ -1,0 +1,174 @@
+
+import csv
+import json
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from inference import RootCausePredictor
+from evidence_builder import build_evidence
+from llm.rca_explainer import RCAExplainer
+
+app = FastAPI(
+    title="Microservice RCA API",
+    description="AI-powered microservice failure detection and root cause prediction",
+    version="2.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+try:
+    predictor = RootCausePredictor()
+except Exception as exc:
+    raise RuntimeError(
+        f"Failed to load RCA model bundle: {exc}"
+    ) from exc
+
+explainer = RCAExplainer()
+
+
+class PredictionRequest(BaseModel):
+    telemetry: dict = Field(
+        ...,
+        description="Nested service telemetry from the collector"
+    )
+
+    request_outcomes: dict = Field(
+        ...,
+        description="Client-observed request and downstream outcomes"
+    )
+    telemetry_quality: dict = Field(
+        default_factory=dict,
+        description="Prometheus telemetry quality information"
+    )
+
+
+@app.get("/")
+def root():
+    return {
+        "service": "Microservice RCA API",
+        "status": "running",
+        "version": "2.0.0"
+    }
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy",
+        "model": predictor.model_name,
+        "supported_causes": len(predictor.causes),
+        "expected_features": len(predictor.feature_columns)
+    }
+
+
+
+@app.get("/trials/latest")
+def latest_valid_trial():
+    dataset_path = (
+        Path(__file__).resolve().parent.parent
+        / "datasets"
+        / "full_campaign_20261217_01"
+        / "valid_trials.csv"
+    )
+
+    if not dataset_path.exists():
+        raise HTTPException(status_code=404, detail="Trial dataset not found.")
+
+    try:
+        with dataset_path.open(newline="", encoding="utf-8") as file:
+            rows = [
+                row for row in csv.DictReader(file)
+                if row.get("is_valid", "").strip().lower() == "true"
+            ]
+
+        if not rows:
+            raise HTTPException(status_code=404, detail="No valid trials found.")
+
+        row = max(
+            rows,
+            key=lambda item: item.get("measurement_end_utc", "")
+        )
+
+        payload = {
+            "telemetry": json.loads(row["telemetry"]),
+            "request_outcomes": json.loads(row["request_outcomes"]),
+            "telemetry_quality": json.loads(row["telemetry_quality"]),
+        }
+
+        return {
+            "trial": {
+                "trial_id": row.get("trial_id"),
+                "scenario_name": row.get("scenario_name"),
+                "measurement_end_utc": row.get("measurement_end_utc"),
+                "injected_causes": json.loads(row.get("injected_causes") or "[]"),
+            },
+            "payload": payload,
+        }
+
+    except HTTPException:
+        raise
+    except (OSError, KeyError, ValueError, TypeError) as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not load valid trial: {exc}"
+        ) from exc
+
+
+@app.post("/predict")
+def predict(request: PredictionRequest):
+
+    try:
+        # Step 1: ML-based root cause prediction
+        predictions = predictor.predict(
+            request.telemetry,
+            request.request_outcomes
+        )
+
+        # Step 2: Build structured evidence
+        evidence = build_evidence(
+            telemetry=request.telemetry,
+            request_outcomes=request.request_outcomes,
+            predictions=predictions,
+            telemetry_quality=request.telemetry_quality
+        )
+
+        # Step 3: Generate Gemini explanation
+        try:
+            explanation = explainer.explain(evidence)
+        except Exception as exc:
+            print(f"Gemini explanation unavailable: {exc}")
+            explanation = "Gemini explanation unavailable. Refer to ML predictions and structured evidence."
+
+        # Step 4: Return combined result
+        return {
+            "predictions": predictions,
+            "evidence": evidence,
+            "explanation": explanation
+        }
+
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc)
+        ) from exc
+
+    except Exception as exc:
+        print(f"RCA pipeline error: {exc}")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Root cause analysis failed."
+        ) from exc

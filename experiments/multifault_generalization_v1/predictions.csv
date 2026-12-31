@@ -1,0 +1,17 @@
+trial_id,scenario_id,actual_cause_inventory_error,predicted_cause_inventory_error,actual_cause_inventory_intermittent_error,predicted_cause_inventory_intermittent_error,actual_cause_inventory_latency,predicted_cause_inventory_latency,actual_cause_payment_error,predicted_cause_payment_error,actual_cause_payment_intermittent_error,predicted_cause_payment_intermittent_error,actual_cause_payment_latency,predicted_cause_payment_latency
+eacb03f6-673b-4128-8f3e-4299297fdbf9,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+f96c8d5a-7609-48f6-bcc6-8b6d9d6993b5,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+edf9b3ca-9aa3-4466-96fc-faa81f9e6a2a,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+6c387b4c-8711-456d-b3f9-0d3f9f490673,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+52666792-09cb-483c-be2d-311866c595e1,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+3651af84-dd5d-493f-8bfa-f25989823fec,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+d3e44057-57a9-4b6c-b5ee-214fe461974c,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+d8861315-971f-41b4-b613-69a85b40d5e4,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+03e1b46a-e896-4c2a-911c-1e49f8ac60ad,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+e26f5cdb-ce32-47c2-80fc-6138b3e4b039,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+25fc6e9b-61d0-40a0-881c-7593818085c3,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+7d83be68-c9ae-4a6e-b346-be13806dd3cb,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+ac97e243-1e20-4f15-ae1e-ac55987570d5,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+c29c01db-4193-46d7-af1c-19f36894386f,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+dc4c7fb4-764d-499f-af45-1fcbb59f78ca,EXP019,0,0,1,1,0,0,0,0,0,0,1,0
+f39d8d15-4c83-4cd9-9b13-88bb1c69e6a1,EXP019,0,0,1,1,0,0,0,0,0,0,1,0

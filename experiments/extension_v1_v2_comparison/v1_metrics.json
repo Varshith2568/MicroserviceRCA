@@ -1,0 +1,65 @@
+{
+  "exact_match_accuracy": 0.0,
+  "micro_precision": 1.0,
+  "micro_recall": 0.5,
+  "micro_f1": 0.6666666666666666,
+  "total_TP": 6,
+  "total_FP": 0,
+  "total_FN": 6,
+  "per_cause": {
+    "cause_inventory_error": {
+      "support": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "cause_inventory_intermittent_error": {
+      "support": 6,
+      "TP": 6,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cause_inventory_latency": {
+      "support": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "cause_payment_error": {
+      "support": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "cause_payment_intermittent_error": {
+      "support": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "cause_payment_latency": {
+      "support": 6,
+      "TP": 0,
+      "FP": 0,
+      "FN": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  }
+}

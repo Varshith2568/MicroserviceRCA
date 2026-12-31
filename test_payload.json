@@ -1,0 +1,49 @@
+{
+  "telemetry": {
+    "inventory": {
+      "avg_latency_s": 0.0014,
+      "error_count": 29.45,
+      "error_ratio": 0.4835,
+      "http_request_count": 60.91,
+      "request_count": 60.89
+    },
+    "order": {
+      "avg_latency_s": 0.1782,
+      "error_count": 29.0,
+      "error_ratio": 0.4833,
+      "http_request_count": 60.0,
+      "request_count": 60.0
+    },
+    "payment": {
+      "avg_latency_s": 0.3273,
+      "error_count": 0.0,
+      "error_ratio": 0.0,
+      "http_request_count": 32.7,
+      "request_count": 32.7
+    }
+  },
+  "request_outcomes": {
+    "order": {
+      "attempted": 60,
+      "responses_received": 60,
+      "http_2xx": 31,
+      "http_5xx": 29,
+      "http_status_codes": {
+        "200": 31,
+        "502": 29
+      },
+      "downstream_outcomes": {
+        "inventory": {
+          "attempted": 60,
+          "responses_received": 60,
+          "http_2xx": 31,
+          "http_5xx": 29,
+          "http_status_codes": {
+            "200": 31,
+            "503": 29
+          }
+        }
+      }
+    }
+  }
+}

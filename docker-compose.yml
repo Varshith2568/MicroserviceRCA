@@ -1,0 +1,40 @@
+
+services:
+  order:
+    build: ./services/order
+    ports:
+      - "8001:8000"
+    depends_on:
+      - payment
+      - inventory
+
+  payment:
+    build: ./services/payment
+    ports:
+      - "8002:8000"
+    environment:
+      FAULT_MODE: latency
+      FAULT_DELAY_MIN: "2.0"
+      FAULT_DELAY_MAX: "3.0"
+      FAILURE_RATE: "0.0"
+
+  inventory:
+    build: ./services/inventory
+    ports:
+      - "8003:8000"
+    environment:
+      INVENTORY_FAULT_MODE: normal
+      INVENTORY_FAULT_DELAY_MIN: "0.0"
+      INVENTORY_FAULT_DELAY_MAX: "0.0"
+      INVENTORY_FAILURE_RATE: "0.0"
+
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./telemetry/prometheus.yml:/etc/prometheus/prometheus.yml
+    depends_on:
+      - order
+      - payment
+      - inventory

@@ -1,0 +1,18 @@
+{
+  "experiment": "training_only_nested_threshold_validation",
+  "training_trials": 300,
+  "test_trials": 100,
+  "payment_local_feature_count": 29,
+  "selected_threshold": 0.29,
+  "inner_oof_f1": 0.8495575221238938,
+  "test_actual_positives": 20,
+  "test_predicted_positives": 20,
+  "TP": 20,
+  "FP": 0,
+  "FN": 0,
+  "TN": 80,
+  "precision": 1.0,
+  "recall": 1.0,
+  "specificity": 1.0,
+  "f1": 1.0
+}

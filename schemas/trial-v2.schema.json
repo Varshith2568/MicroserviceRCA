@@ -1,0 +1,802 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/trial-v2.schema.json",
+  "title": "Microservice RCA trial record v2",
+  "description": "Protocol v2 trial-level record. Client-observed counts are integer outcomes; Prometheus increase estimates are floating point and stored separately in telemetry.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "campaign_id",
+    "run_id",
+    "trial_id",
+    "scenario_id",
+    "scenario_version",
+    "repetition",
+    "trial_start_utc",
+    "measurement_start_utc",
+    "measurement_end_utc",
+    "injected_causes",
+    "fault_parameters",
+    "traffic",
+    "request_outcomes",
+    "telemetry",
+    "telemetry_quality",
+    "is_valid",
+    "exclusion_reasons",
+    "seeds",
+    "environment",
+    "expected_service_reachability",
+    "expected_order_status_codes",
+    "expected_downstream_statuses",
+    "expected_service_failure_rates",
+    "expected_service_status_classes",
+    "expected_telemetry",
+    "service_timeouts_s"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "trial-v2"
+    },
+    "campaign_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retry_of_trial_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repetition": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "trial_order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "trial_start_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "warmup_start_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "warmup": {
+      "type": "object",
+      "description": "Premeasurement route requests used only to initialize Prometheus handler series; excluded from experimental counts and telemetry windows.",
+      "required": ["end_epoch", "initialized_routes", "excluded_from_measurement"],
+      "properties": {
+        "end_epoch": {"type": ["number", "null"]},
+        "initialized_routes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["attempted", "status", "error", "latency_s"],
+            "properties": {
+              "attempted": {"type": "integer", "minimum": 0},
+              "status": {"type": "integer", "minimum": 0},
+              "error": {"type": ["string", "null"]},
+              "latency_s": {"type": "number", "minimum": 0}
+            }
+          }
+        },
+        "excluded_from_measurement": {"const": true}
+      }
+    },
+    "measurement_start_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "measurement_end_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "collection_end_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "injected_causes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "service",
+          "fault_type"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fault_type": {
+            "enum": [
+              "latency",
+              "error",
+              "intermittent_error",
+              "resource",
+              "other"
+            ]
+          },
+          "severity": {
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "fault_parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "traffic": {
+      "type": "object",
+      "required": [
+        "profile_id",
+        "planned_duration_s",
+        "target_rate_rps"
+      ],
+      "properties": {
+        "profile_id": {
+          "type": "string"
+        },
+        "planned_duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "actual_duration_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "target_rate_rps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "achieved_rate_rps": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "endpoint_mix": {
+          "type": "object"
+        },
+        "client_timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "request_outcomes": {
+      "type": "object",
+      "description": "Per-endpoint request counts and HTTP outcome counts.",
+      "additionalProperties": {
+        "$ref": "#/$defs/outcome"
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "description": "Per-service measured features with units specified in each metric name or companion metadata.",
+      "additionalProperties": {
+        "$ref": "#/$defs/serviceTelemetry"
+      }
+    },
+    "telemetry_quality": {
+      "type": "object",
+      "required": [
+        "complete",
+        "scrape_coverage_ratio",
+        "missing_metrics",
+        "query_status"
+      ],
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "scrape_coverage_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "expected_scrapes": {
+          "type": [
+            "integer",
+            "null",
+            "object"
+          ]
+        },
+        "observed_scrapes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "missing_metrics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "query_status": {
+          "type": "object"
+        },
+        "impairment_condition": {
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "scrape_coverage_by_service": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "service_reachability": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "reached",
+              "not_reached",
+              "not_applicable"
+            ]
+          }
+        },
+        "query_window_by_service": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "start_epoch": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "effective_end_epoch": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "range_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "evaluation_epoch": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "offset_s": {
+                "type": "number"
+              },
+              "post_traffic_sample_epoch": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "telemetry_eval_timestamp_epoch": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "telemetry_eval_timestamp_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "is_valid": {
+      "type": "boolean"
+    },
+    "exclusion_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reset_verified": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "seeds": {
+      "type": "object",
+      "properties": {
+        "scenario_order": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fault": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "traffic": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "collector_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scenario_config_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "service_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "compose_config_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prometheus_config_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "instrumentator_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "host_os"
+      ],
+      "properties": {
+        "host_os": {
+          "type": "string"
+        },
+        "python_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "docker_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cpu_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "memory_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "expected_service_reachability": {
+      "type": "object",
+      "required": [
+        "order",
+        "inventory",
+        "payment"
+      ],
+      "properties": {
+        "order": {
+          "$ref": "#/$defs/reachability"
+        },
+        "inventory": {
+          "$ref": "#/$defs/reachability"
+        },
+        "payment": {
+          "$ref": "#/$defs/reachability"
+        }
+      },
+      "additionalProperties": false
+    },
+    "expected_order_status_codes": {
+      "type": "object",
+      "properties": {
+        "allowed": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599
+          }
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599
+          }
+        },
+        "min_required_status_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_responses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_client_timeout_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "expected_downstream_statuses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "expected_service_failure_rates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "expected_service_status_classes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 5
+        }
+      }
+    },
+    "expected_telemetry": {
+      "type": "object",
+      "required": [
+        "order",
+        "inventory",
+        "payment"
+      ],
+      "properties": {
+        "order": {
+          "type": "object",
+          "required": [
+            "required_metrics",
+            "intentionally_impaired"
+          ],
+          "properties": {
+            "required_metrics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "intentionally_impaired": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "inventory": {
+          "type": "object",
+          "required": [
+            "required_metrics",
+            "intentionally_impaired"
+          ],
+          "properties": {
+            "required_metrics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "intentionally_impaired": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "payment": {
+          "type": "object",
+          "required": [
+            "required_metrics",
+            "intentionally_impaired"
+          ],
+          "properties": {
+            "required_metrics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "intentionally_impaired": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "service_timeouts_s": {
+      "type": "object",
+      "properties": {
+        "order_to_inventory": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "order_to_payment": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "collector_client": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "order_to_inventory",
+        "order_to_payment",
+        "collector_client"
+      ]
+    }
+  },
+  "$defs": {
+    "outcome": {
+      "type": "object",
+      "required": [
+        "attempted",
+        "responses_received",
+        "client_timeouts",
+        "http_2xx",
+        "http_4xx",
+        "http_5xx",
+        "other_status"
+      ],
+      "properties": {
+        "attempted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "responses_received": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "client_timeouts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_2xx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_4xx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_5xx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "other_status": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_status_codes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "downstream_outcomes": {
+          "type": "object",
+          "description": "Exact client-observed Order-to-downstream outcomes; separate from Prometheus estimates.",
+          "additionalProperties": {
+            "$ref": "#/$defs/outcome"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "serviceTelemetry": {
+      "type": "object",
+      "properties": {
+        "request_count": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "avg_latency_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "p50_latency_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "p95_latency_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "p99_latency_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "error_count": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "error_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "http_request_count": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true,
+      "description": "Prometheus increase estimates are floating point; these are not client-observed integer counts."
+    },
+    "reachability": {
+      "type": "object",
+      "required": [
+        "state",
+        "min_requests"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "reached",
+            "not_reached",
+            "not_applicable"
+          ]
+        },
+        "min_requests": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

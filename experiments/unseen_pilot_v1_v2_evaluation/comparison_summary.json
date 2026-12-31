@@ -1,0 +1,143 @@
+{
+  "test_trials": 1,
+  "feature_count": 174,
+  "test_data_used_for_training": false,
+  "same_test_records_for_both_models": true,
+  "V1": {
+    "exact_match_accuracy": 0.0,
+    "micro_precision": 1.0,
+    "micro_recall": 0.5,
+    "micro_f1": 0.6666666666666666,
+    "total_TP": 1,
+    "total_FP": 0,
+    "total_FN": 1,
+    "per_cause": {
+      "cause_inventory_error": {
+        "support": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cause_inventory_intermittent_error": {
+        "support": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cause_inventory_latency": {
+        "support": 1,
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cause_payment_error": {
+        "support": 1,
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cause_payment_intermittent_error": {
+        "support": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cause_payment_latency": {
+        "support": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "V2": {
+    "exact_match_accuracy": 0.0,
+    "micro_precision": 1.0,
+    "micro_recall": 0.5,
+    "micro_f1": 0.6666666666666666,
+    "total_TP": 1,
+    "total_FP": 0,
+    "total_FN": 1,
+    "per_cause": {
+      "cause_inventory_error": {
+        "support": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cause_inventory_intermittent_error": {
+        "support": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cause_inventory_latency": {
+        "support": 1,
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cause_payment_error": {
+        "support": 1,
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cause_payment_intermittent_error": {
+        "support": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cause_payment_latency": {
+        "support": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "delta_V2_minus_V1": {
+    "exact_match_accuracy": 0.0,
+    "micro_precision": 0.0,
+    "micro_recall": 0.0,
+    "micro_f1": 0.0
+  },
+  "evaluation_note": "Both models were evaluated on the same single valid UNSEEN-01 pilot trial. This preliminary one-trial evaluation does not establish generalization or statistically reliable performance."
+}

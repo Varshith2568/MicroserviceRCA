@@ -1,0 +1,28 @@
+{
+  "majority_baseline": {
+    "micro_f1": 0.0,
+    "macro_f1": 0.0,
+    "exact_match": 0.26,
+    "hamming_loss": 0.15
+  },
+  "operational_only": {
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "macro_f1": 1.0,
+    "exact_match": 1.0,
+    "hamming_loss": 0.0,
+    "top1_hit_rate": 1.0,
+    "top3_hit_rate": 1.0
+  },
+  "with_quality_indicators": {
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "macro_f1": 1.0,
+    "exact_match": 1.0,
+    "hamming_loss": 0.0,
+    "top1_hit_rate": 1.0,
+    "top3_hit_rate": 1.0
+  }
+}

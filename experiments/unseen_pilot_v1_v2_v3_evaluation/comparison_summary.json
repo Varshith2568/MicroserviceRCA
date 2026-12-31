@@ -1,0 +1,157 @@
+{
+  "test_trials": 1,
+  "scenario_id": "UNSEEN-01",
+  "trial_id": "d989b1ab-e70e-4697-b939-0b9e3ee22fcf",
+  "expected_causes": [
+    "cause_inventory_latency",
+    "cause_payment_error"
+  ],
+  "feature_count": 174,
+  "same_test_record_for_all_models": true,
+  "test_trial_id_in_v3_training": false,
+  "test_scenario_in_v3_training": false,
+  "results": {
+    "V1": {
+      "exact_match_accuracy": 0.0,
+      "micro_precision": 1.0,
+      "micro_recall": 0.5,
+      "micro_f1": 0.6666666666666666,
+      "total_TP": 1,
+      "total_FP": 0,
+      "total_FN": 1,
+      "per_cause": {
+        "cause_inventory_error": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.0,
+          "threshold": 0.95
+        },
+        "cause_inventory_intermittent_error": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.0017071307300509338,
+          "threshold": 0.81
+        },
+        "cause_inventory_latency": {
+          "truth": 1,
+          "predicted": 0,
+          "probability": 0.37758842502158046,
+          "threshold": 0.45
+        },
+        "cause_payment_error": {
+          "truth": 1,
+          "predicted": 1,
+          "probability": 0.8694139452444621,
+          "threshold": 0.75
+        },
+        "cause_payment_intermittent_error": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.07205485244140628,
+          "threshold": 0.75
+        },
+        "cause_payment_latency": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.026698198225687104,
+          "threshold": 0.5
+        }
+      }
+    },
+    "V2": {
+      "exact_match_accuracy": 0.0,
+      "micro_precision": 1.0,
+      "micro_recall": 0.5,
+      "micro_f1": 0.6666666666666666,
+      "total_TP": 1,
+      "total_FP": 0,
+      "total_FN": 1,
+      "per_cause": {
+        "cause_inventory_error": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.0,
+          "threshold": 0.94
+        },
+        "cause_inventory_intermittent_error": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.0020523052593462952,
+          "threshold": 0.75
+        },
+        "cause_inventory_latency": {
+          "truth": 1,
+          "predicted": 0,
+          "probability": 0.3670978918054771,
+          "threshold": 0.43
+        },
+        "cause_payment_error": {
+          "truth": 1,
+          "predicted": 1,
+          "probability": 0.870893603727814,
+          "threshold": 0.75
+        },
+        "cause_payment_intermittent_error": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.06385095120863749,
+          "threshold": 0.74
+        },
+        "cause_payment_latency": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.043782328466254766,
+          "threshold": 0.68
+        }
+      }
+    },
+    "V3": {
+      "exact_match_accuracy": 1.0,
+      "micro_precision": 1.0,
+      "micro_recall": 1.0,
+      "micro_f1": 1.0,
+      "total_TP": 2,
+      "total_FP": 0,
+      "total_FN": 0,
+      "per_cause": {
+        "cause_inventory_error": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.0,
+          "threshold": 0.94
+        },
+        "cause_inventory_intermittent_error": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.0,
+          "threshold": 0.84
+        },
+        "cause_inventory_latency": {
+          "truth": 1,
+          "predicted": 1,
+          "probability": 0.9418582240777027,
+          "threshold": 0.3
+        },
+        "cause_payment_error": {
+          "truth": 1,
+          "predicted": 1,
+          "probability": 0.9970163090810579,
+          "threshold": 0.8
+        },
+        "cause_payment_intermittent_error": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.006629146919431279,
+          "threshold": 0.25
+        },
+        "cause_payment_latency": {
+          "truth": 0,
+          "predicted": 0,
+          "probability": 0.005772438325058336,
+          "threshold": 0.5
+        }
+      }
+    }
+  },
+  "evaluation_warning": "Single-trial preliminary pilot only. Results do not establish generalization or statistically reliable performance."
+}

@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/trial-v1.schema.json",
+  "title": "Microservice RCA trial record",
+  "description": "Proposed version 1 trial-level record. JSON-valued fields are structured arrays or objects; a future CSV encoding must document its serialization.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "campaign_id",
+    "run_id",
+    "trial_id",
+    "scenario_id",
+    "scenario_version",
+    "repetition",
+    "trial_start_utc",
+    "measurement_start_utc",
+    "measurement_end_utc",
+    "injected_causes",
+    "fault_parameters",
+    "traffic",
+    "request_outcomes",
+    "telemetry",
+    "telemetry_quality",
+    "is_valid",
+    "exclusion_reasons",
+    "seeds",
+    "environment"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "trial-v1"
+    },
+    "campaign_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retry_of_trial_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repetition": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "trial_order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "trial_start_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "warmup_start_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "measurement_start_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "measurement_end_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "collection_end_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "injected_causes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "service",
+          "fault_type"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fault_type": {
+            "enum": [
+              "latency",
+              "error",
+              "intermittent_error",
+              "resource",
+              "other"
+            ]
+          },
+          "severity": {
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "fault_parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "traffic": {
+      "type": "object",
+      "required": [
+        "profile_id",
+        "planned_duration_s",
+        "target_rate_rps"
+      ],
+      "properties": {
+        "profile_id": {
+          "type": "string"
+        },
+        "planned_duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "actual_duration_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "target_rate_rps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "achieved_rate_rps": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "endpoint_mix": {
+          "type": "object"
+        },
+        "client_timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "request_outcomes": {
+      "type": "object",
+      "description": "Per-endpoint request counts and HTTP outcome counts.",
+      "additionalProperties": {
+        "$ref": "#/$defs/outcome"
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "description": "Per-service measured features with units specified in each metric name or companion metadata.",
+      "additionalProperties": {
+        "$ref": "#/$defs/serviceTelemetry"
+      }
+    },
+    "telemetry_quality": {
+      "type": "object",
+      "required": [
+        "complete",
+        "scrape_coverage_ratio",
+        "missing_metrics",
+        "query_status"
+      ],
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "scrape_coverage_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "expected_scrapes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "observed_scrapes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "missing_metrics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "query_status": {
+          "type": "object"
+        },
+        "impairment_condition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "is_valid": {
+      "type": "boolean"
+    },
+    "exclusion_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reset_verified": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "seeds": {
+      "type": "object",
+      "properties": {
+        "scenario_order": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fault": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "traffic": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "collector_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scenario_config_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "service_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "compose_config_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prometheus_config_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "instrumentator_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "host_os"
+      ],
+      "properties": {
+        "host_os": {
+          "type": "string"
+        },
+        "python_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "docker_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cpu_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "memory_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "outcome": {
+      "type": "object",
+      "required": [
+        "attempted",
+        "responses_received",
+        "client_timeouts",
+        "http_2xx",
+        "http_4xx",
+        "http_5xx",
+        "other_status"
+      ],
+      "properties": {
+        "attempted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "responses_received": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "client_timeouts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_2xx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_4xx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_5xx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "other_status": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "serviceTelemetry": {
+      "type": "object",
+      "properties": {
+        "request_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "avg_latency_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "p50_latency_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "p95_latency_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "p99_latency_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "error_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "error_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": true,
+      "description": "Per-service measured features with units specified in each metric name or companion metadata."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,43 @@
+# Research data: keep all datasets out of ordinary Git history.
+/datasets/**
+!/datasets/.gitkeep
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Logs, temporary files, and editor/OS artifacts
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+experiments/compose.override.yml
+experiments/eda_results/
+experiments/eda/
+
+# Local experiment outputs
+artifacts/
+outputs/
+
+# Frontend dependencies and build
+node_modules/
+frontend/dist/
+
+# Local editor settings and backups
+.vscode/
+rev3_backups/

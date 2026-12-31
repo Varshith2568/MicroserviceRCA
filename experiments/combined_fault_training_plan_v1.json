@@ -1,0 +1,15 @@
+{
+  "plan_version": "v1",
+  "target_valid_trials": 15,
+  "scenario_repetitions_per_run": {
+    "COMB-01": 5,
+    "COMB-02": 5,
+    "COMB-03": 5
+  },
+  "runs": [
+    {
+      "run_number": 1,
+      "split": "train"
+    }
+  ]
+}

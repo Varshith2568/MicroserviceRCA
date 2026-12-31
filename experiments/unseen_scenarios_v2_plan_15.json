@@ -1,0 +1,16 @@
+{
+  "schema_version": "campaign-plan-v1",
+  "target_valid_trials": 15,
+  "rationale": "Independent evaluation of one previously unobserved fault pairing: Inventory intermittent errors combined with deterministic Payment errors. Five repetitions at each of three Inventory failure rates.",
+  "runs": [
+    {
+      "run_number": 1,
+      "split": "test"
+    }
+  ],
+  "scenario_repetitions_per_run": {
+    "UNSEEN-02": 5,
+    "UNSEEN-03": 5,
+    "UNSEEN-04": 5
+  }
+}

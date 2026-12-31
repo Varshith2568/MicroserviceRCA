@@ -1,0 +1,64 @@
+
+[
+  {
+    "experiment_id": "EXP001",
+    "name": "normal_baseline",
+    "inventory_fault": "normal",
+    "payment_fault": "normal",
+    "expected_root_cause": "none"
+  },
+  {
+    "experiment_id": "EXP002",
+    "name": "inventory_variable_latency",
+    "inventory_fault": "latency",
+    "inventory_delay_min": 0.5,
+    "inventory_delay_max": 3.0,
+    "payment_fault": "normal",
+    "expected_root_cause": "inventory"
+  },
+  {
+    "experiment_id": "EXP003",
+    "name": "payment_variable_latency",
+    "inventory_fault": "normal",
+    "payment_fault": "latency",
+    "payment_delay_min": 0.5,
+    "payment_delay_max": 3.0,
+    "expected_root_cause": "payment"
+  },
+  {
+    "experiment_id": "EXP004",
+    "name": "inventory_intermittent_error",
+    "inventory_fault": "intermittent_error",
+    "inventory_failure_rate": 0.3,
+    "payment_fault": "normal",
+    "expected_root_cause": "inventory"
+  },
+  {
+    "experiment_id": "EXP005",
+    "name": "payment_intermittent_error",
+    "inventory_fault": "normal",
+    "payment_fault": "intermittent_error",
+    "payment_failure_rate": 0.3,
+    "expected_root_cause": "payment"
+  },
+  {
+    "experiment_id": "EXP006",
+    "name": "multiple_variable_latency",
+    "inventory_fault": "latency",
+    "inventory_delay_min": 0.5,
+    "inventory_delay_max": 3.0,
+    "payment_fault": "latency",
+    "payment_delay_min": 0.5,
+    "payment_delay_max": 3.0,
+    "expected_root_cause": "multiple"
+  },
+  {
+    "experiment_id": "EXP007",
+    "name": "multiple_intermittent_errors",
+    "inventory_fault": "intermittent_error",
+    "inventory_failure_rate": 0.3,
+    "payment_fault": "intermittent_error",
+    "payment_failure_rate": 0.3,
+    "expected_root_cause": "multiple"
+  }
+]

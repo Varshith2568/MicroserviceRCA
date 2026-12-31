@@ -1,0 +1,15 @@
+{
+  "target_valid_trials": 6,
+  "runs": [
+    {
+      "run_number": 1,
+      "split": "test"
+    }
+  ],
+  "scenario_repetitions_per_run": {
+    "EXT-01": 2,
+    "EXT-02": 2,
+    "EXT-03": 2
+  },
+  "schema_version": "campaign-plan-v1"
+}

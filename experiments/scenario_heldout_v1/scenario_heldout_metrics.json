@@ -1,0 +1,82 @@
+{
+    "train_trials": 272,
+    "test_trials": 128,
+    "heldout_scenarios": [
+        "EXP003",
+        "EXP006",
+        "EXP009",
+        "EXP012",
+        "EXP016",
+        "EXP017",
+        "EXP018",
+        "EXP019"
+    ],
+    "micro_precision": 1.0,
+    "micro_recall": 0.78125,
+    "micro_f1": 0.8771929824561403,
+    "macro_f1": 0.5797202797202797,
+    "exact_match_accuracy": 0.671875,
+    "hamming_loss": 0.0546875,
+    "per_cause_report": {
+        "cause_inventory_error": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+        },
+        "cause_inventory_intermittent_error": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 48.0
+        },
+        "cause_inventory_latency": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 48.0
+        },
+        "cause_payment_error": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+        },
+        "cause_payment_intermittent_error": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 48.0
+        },
+        "cause_payment_latency": {
+            "precision": 1.0,
+            "recall": 0.625,
+            "f1-score": 0.7692307692307693,
+            "support": 48.0
+        },
+        "micro avg": {
+            "precision": 1.0,
+            "recall": 0.78125,
+            "f1-score": 0.8771929824561403,
+            "support": 192.0
+        },
+        "macro avg": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5208333333333334,
+            "f1-score": 0.5797202797202797,
+            "support": 192.0
+        },
+        "weighted avg": {
+            "precision": 1.0,
+            "recall": 0.78125,
+            "f1-score": 0.8695804195804197,
+            "support": 192.0
+        },
+        "samples avg": {
+            "precision": 1.0,
+            "recall": 0.8359375,
+            "f1-score": 0.890625,
+            "support": 192.0
+        }
+    }
+}

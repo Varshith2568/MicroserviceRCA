@@ -1,0 +1,1319 @@
+{
+  "protocol": "retrospective exploratory comparison; frozen models; no threshold tuning on test",
+  "rule_latency_threshold_s": 0.05,
+  "campaigns": {
+    "original": {
+      "campaign": "full_campaign_20261217_01",
+      "test_run_ids": [
+        "8ce51295-ac56-574c-80a1-ca8f26b0598e"
+      ],
+      "valid": 400,
+      "attempts": 400,
+      "test_trials": 100,
+      "valid_reset_verified": 0,
+      "valid_reset_unknown": 400,
+      "checkpoint_sha256": "66bf7e6821a99f838d17eb7b353449ab63384371d576c5090446d7de686986ca",
+      "manifest_sha256": "2fd9ec549c4f71776666850aeb54aaf362ead6dfe2196481f66032afaf94514a"
+    },
+    "v4": {
+      "campaign": "v4_full_campaign_20261222_01",
+      "test_run_ids": [
+        "9c51ca08-aeec-586a-89e0-1356ceea1fbb"
+      ],
+      "valid": 400,
+      "attempts": 402,
+      "test_trials": 100,
+      "valid_reset_verified": 400,
+      "valid_reset_unknown": 0,
+      "checkpoint_sha256": "3ed43f290ad5fa06301c61bad57f7431b08d9011ef990af51198224179a9c456",
+      "manifest_sha256": "de4bbed8a35c9c53b4719d3609c59f30e6704c7b986f73d8f794b57a240a5822"
+    },
+    "extension": {
+      "campaign": "extension_test_20261220_01",
+      "test_run_ids": [
+        "1e768177-0d4f-5bd8-8440-37604a34e3a3"
+      ],
+      "valid": 6,
+      "attempts": 6,
+      "test_trials": 6,
+      "valid_reset_verified": 0,
+      "valid_reset_unknown": 6,
+      "checkpoint_sha256": "5a971946cb15283eaf991dc341aa196deb43bf2cdb8913e51dcf02cfee52c097",
+      "manifest_sha256": "a873f9a98a99e9a9f7e69c92136127a1f7854449fb03b213f86cbf340f22d039"
+    },
+    "unseen_pairing": {
+      "campaign": "unseen_pairing_evaluation_20261222_01",
+      "test_run_ids": [
+        "1201a001-ee47-5f80-ad1c-a5951e3c110a"
+      ],
+      "valid": 15,
+      "attempts": 15,
+      "test_trials": 15,
+      "valid_reset_verified": 0,
+      "valid_reset_unknown": 15,
+      "checkpoint_sha256": "584c76784c858df1d6cb7b07bf015dbe57837bcc87b5ef3b3fcf5a3dd5f9b82f",
+      "manifest_sha256": "8bcaaa4ae05d8511f10f7a048196bbeea595261814fb249717f5d4b21d875c99"
+    }
+  },
+  "models": {
+    "V1": {
+      "training_trials": 300,
+      "sha256": "582dc1700edd6d8dbad4837b9968feb7c8b79e6929ecc279366361a74d91b8eb",
+      "features": 174,
+      "thresholds": {
+        "cause_inventory_error": 0.95,
+        "cause_inventory_intermittent_error": 0.81,
+        "cause_inventory_latency": 0.45,
+        "cause_payment_error": 0.75,
+        "cause_payment_intermittent_error": 0.75,
+        "cause_payment_latency": 0.5
+      }
+    },
+    "V2": {
+      "training_trials": 309,
+      "sha256": "5a6fc40402b58e9c85eaefe8821acc63d7b45f360998659e93ae520c04c34163",
+      "features": 174,
+      "thresholds": {
+        "cause_inventory_error": 0.94,
+        "cause_inventory_intermittent_error": 0.75,
+        "cause_inventory_latency": 0.43,
+        "cause_payment_error": 0.75,
+        "cause_payment_intermittent_error": 0.74,
+        "cause_payment_latency": 0.68
+      }
+    },
+    "V3": {
+      "training_trials": 324,
+      "sha256": "035549feef0ef92f99d2249f8328f543c27430a1e1aeac9f75c5cb1e5cbbadec",
+      "features": 174,
+      "thresholds": {
+        "cause_inventory_error": 0.94,
+        "cause_inventory_intermittent_error": 0.84,
+        "cause_inventory_latency": 0.3,
+        "cause_payment_error": 0.8,
+        "cause_payment_intermittent_error": 0.25,
+        "cause_payment_latency": 0.5
+      }
+    }
+  },
+  "results": {
+    "original": {
+      "V1": {
+        "trials": 100,
+        "exact_matches": 100,
+        "exact_match": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1_all_six_labels": 1.0,
+        "tp": 90,
+        "fp": 0,
+        "fn": 0,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "V2": {
+        "trials": 100,
+        "exact_matches": 100,
+        "exact_match": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1_all_six_labels": 1.0,
+        "tp": 90,
+        "fp": 0,
+        "fn": 0,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "V3": {
+        "trials": 100,
+        "exact_matches": 99,
+        "exact_match": 0.99,
+        "micro_precision": 0.989010989010989,
+        "micro_recall": 1.0,
+        "micro_f1": 0.994475138121547,
+        "macro_f1_all_six_labels": 0.9961240310077519,
+        "tp": 90,
+        "fp": 1,
+        "fn": 0,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 1,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "rules": {
+        "trials": 100,
+        "exact_matches": 100,
+        "exact_match": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1_all_six_labels": 1.0,
+        "tp": 90,
+        "fp": 0,
+        "fn": 0,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      }
+    },
+    "v4": {
+      "V1": {
+        "trials": 100,
+        "exact_matches": 98,
+        "exact_match": 0.98,
+        "micro_precision": 1.0,
+        "micro_recall": 0.9777777777777777,
+        "micro_f1": 0.9887640449438202,
+        "macro_f1_all_six_labels": 0.9914529914529915,
+        "tp": 88,
+        "fp": 0,
+        "fn": 2,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 19,
+            "fp": 0,
+            "fn": 1
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 19,
+            "fp": 0,
+            "fn": 1
+          }
+        }
+      },
+      "V2": {
+        "trials": 100,
+        "exact_matches": 99,
+        "exact_match": 0.99,
+        "micro_precision": 1.0,
+        "micro_recall": 0.9888888888888889,
+        "micro_f1": 0.994413407821229,
+        "macro_f1_all_six_labels": 0.9957264957264957,
+        "tp": 89,
+        "fp": 0,
+        "fn": 1,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 19,
+            "fp": 0,
+            "fn": 1
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "V3": {
+        "trials": 100,
+        "exact_matches": 98,
+        "exact_match": 0.98,
+        "micro_precision": 0.9888888888888889,
+        "micro_recall": 0.9888888888888889,
+        "micro_f1": 0.9888888888888889,
+        "macro_f1_all_six_labels": 0.9918505267342477,
+        "tp": 89,
+        "fp": 1,
+        "fn": 1,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 19,
+            "fp": 0,
+            "fn": 1
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 1,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "rules": {
+        "trials": 100,
+        "exact_matches": 100,
+        "exact_match": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1_all_six_labels": 1.0,
+        "tp": 90,
+        "fp": 0,
+        "fn": 0,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      }
+    },
+    "extension": {
+      "V1": {
+        "trials": 6,
+        "exact_matches": 0,
+        "exact_match": 0.0,
+        "micro_precision": 1.0,
+        "micro_recall": 0.5,
+        "micro_f1": 0.6666666666666666,
+        "macro_f1_all_six_labels": 0.16666666666666666,
+        "tp": 6,
+        "fp": 0,
+        "fn": 6,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 6,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 6,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6
+          }
+        }
+      },
+      "V2": {
+        "trials": 6,
+        "exact_matches": 6,
+        "exact_match": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1_all_six_labels": 0.3333333333333333,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 6,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 6,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "V3": {
+        "trials": 6,
+        "exact_matches": 6,
+        "exact_match": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1_all_six_labels": 0.3333333333333333,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 6,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 6,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "rules": {
+        "trials": 6,
+        "exact_matches": 6,
+        "exact_match": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1_all_six_labels": 0.3333333333333333,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 6,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 6,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      }
+    },
+    "unseen_pairing": {
+      "V1": {
+        "trials": 15,
+        "exact_matches": 0,
+        "exact_match": 0.0,
+        "micro_precision": 1.0,
+        "micro_recall": 0.26666666666666666,
+        "micro_f1": 0.42105263157894735,
+        "macro_f1_all_six_labels": 0.13888888888888887,
+        "tp": 8,
+        "fp": 0,
+        "fn": 22,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 15,
+            "tp": 5,
+            "fp": 0,
+            "fn": 10
+          },
+          "cause_inventory_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 15,
+            "tp": 3,
+            "fp": 0,
+            "fn": 12
+          },
+          "cause_payment_intermittent_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "V2": {
+        "trials": 15,
+        "exact_matches": 0,
+        "exact_match": 0.0,
+        "micro_precision": 1.0,
+        "micro_recall": 0.4,
+        "micro_f1": 0.5714285714285714,
+        "macro_f1_all_six_labels": 0.18055555555555555,
+        "tp": 12,
+        "fp": 0,
+        "fn": 18,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 15,
+            "tp": 9,
+            "fp": 0,
+            "fn": 6
+          },
+          "cause_inventory_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 15,
+            "tp": 3,
+            "fp": 0,
+            "fn": 12
+          },
+          "cause_payment_intermittent_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "V3": {
+        "trials": 15,
+        "exact_matches": 0,
+        "exact_match": 0.0,
+        "micro_precision": 0.16666666666666666,
+        "micro_recall": 0.03333333333333333,
+        "micro_f1": 0.05555555555555555,
+        "macro_f1_all_six_labels": 0.020833333333333332,
+        "tp": 1,
+        "fp": 5,
+        "fn": 29,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 15,
+            "tp": 0,
+            "fp": 0,
+            "fn": 15
+          },
+          "cause_inventory_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 15,
+            "tp": 1,
+            "fp": 0,
+            "fn": 14
+          },
+          "cause_payment_intermittent_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "rules": {
+        "trials": 15,
+        "exact_matches": 15,
+        "exact_match": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1_all_six_labels": 0.3333333333333333,
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      }
+    }
+  },
+  "offline_sensitivity": {
+    "unaltered_faulty": {
+      "V2": {
+        "trials": 74,
+        "exact_matches": 73,
+        "exact_match": 0.9864864864864865,
+        "micro_precision": 1.0,
+        "micro_recall": 0.9888888888888889,
+        "micro_f1": 0.994413407821229,
+        "macro_f1_all_six_labels": 0.9957264957264957,
+        "tp": 89,
+        "fp": 0,
+        "fn": 1,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 19,
+            "fp": 0,
+            "fn": 1
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "rules": {
+        "trials": 74,
+        "exact_matches": 74,
+        "exact_match": 1.0,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "micro_f1": 1.0,
+        "macro_f1_all_six_labels": 1.0,
+        "tp": 90,
+        "fp": 0,
+        "fn": 0,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      }
+    },
+    "payment_histogram_missing": {
+      "V2": {
+        "trials": 74,
+        "exact_matches": 53,
+        "exact_match": 0.7162162162162162,
+        "micro_precision": 1.0,
+        "micro_recall": 0.7666666666666667,
+        "micro_f1": 0.8679245283018868,
+        "macro_f1_all_six_labels": 0.8290598290598291,
+        "tp": 69,
+        "fp": 0,
+        "fn": 21,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 19,
+            "fp": 0,
+            "fn": 1
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          }
+        }
+      },
+      "rules": {
+        "trials": 74,
+        "exact_matches": 58,
+        "exact_match": 0.7837837837837838,
+        "micro_precision": 1.0,
+        "micro_recall": 0.8222222222222222,
+        "micro_f1": 0.9024390243902439,
+        "macro_f1_all_six_labels": 0.8888888888888888,
+        "tp": 74,
+        "fp": 0,
+        "fn": 16,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 4,
+            "fp": 0,
+            "fn": 16
+          }
+        }
+      }
+    },
+    "downstream_outcomes_missing": {
+      "V2": {
+        "trials": 74,
+        "exact_matches": 13,
+        "exact_match": 0.17567567567567569,
+        "micro_precision": 0.7777777777777778,
+        "micro_recall": 0.23333333333333334,
+        "micro_f1": 0.358974358974359,
+        "macro_f1_all_six_labels": 0.14583333333333334,
+        "tp": 21,
+        "fp": 6,
+        "fn": 69,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 5
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 6,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          }
+        }
+      },
+      "rules": {
+        "trials": 74,
+        "exact_matches": 29,
+        "exact_match": 0.3918918918918919,
+        "micro_precision": 1.0,
+        "micro_recall": 0.45555555555555555,
+        "micro_f1": 0.6259541984732825,
+        "macro_f1_all_six_labels": 0.3333333333333333,
+        "tp": 41,
+        "fp": 0,
+        "fn": 49,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 5
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      }
+    },
+    "both": {
+      "V2": {
+        "trials": 74,
+        "exact_matches": 13,
+        "exact_match": 0.17567567567567569,
+        "micro_precision": 0.7777777777777778,
+        "micro_recall": 0.23333333333333334,
+        "micro_f1": 0.358974358974359,
+        "macro_f1_all_six_labels": 0.14583333333333334,
+        "tp": 21,
+        "fp": 6,
+        "fn": 69,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 5
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 6,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          }
+        }
+      },
+      "rules": {
+        "trials": 74,
+        "exact_matches": 13,
+        "exact_match": 0.17567567567567569,
+        "micro_precision": 1.0,
+        "micro_recall": 0.23333333333333334,
+        "micro_f1": 0.3783783783783784,
+        "macro_f1_all_six_labels": 0.16666666666666666,
+        "tp": 21,
+        "fp": 0,
+        "fn": 69,
+        "per_cause": {
+          "cause_inventory_error": {
+            "support": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 5
+          },
+          "cause_inventory_intermittent_error": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          },
+          "cause_inventory_latency": {
+            "support": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "cause_payment_error": {
+            "support": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4
+          },
+          "cause_payment_intermittent_error": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          },
+          "cause_payment_latency": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20
+          }
+        }
+      }
+    }
+  }
+}

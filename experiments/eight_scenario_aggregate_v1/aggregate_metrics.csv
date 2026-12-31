@@ -1,0 +1,13 @@
+service,variant,trials,precision,recall,specificity,f1,exact_match,TP,FP,FN,TN,evaluation_group
+inventory,global,128,1.0,0.8229166666666666,1.0,0.9028571428571429,0.8671875,79,0,17,288,
+inventory,global,64,1.0,1.0,1.0,1.0,1.0,32,0,0,160,single_fault
+inventory,global,64,1.0,0.734375,1.0,0.8468468468468469,0.734375,47,0,17,128,multi_fault
+inventory,local,128,1.0,1.0,1.0,1.0,1.0,96,0,0,288,
+inventory,local,64,1.0,1.0,1.0,1.0,1.0,32,0,0,160,single_fault
+inventory,local,64,1.0,1.0,1.0,1.0,1.0,64,0,0,128,multi_fault
+payment,global,128,1.0,0.6666666666666666,1.0,0.8,0.75,64,0,32,288,
+payment,global,64,1.0,1.0,1.0,1.0,1.0,32,0,0,160,single_fault
+payment,global,64,1.0,0.5,1.0,0.6666666666666666,0.5,32,0,32,128,multi_fault
+payment,local,128,1.0,0.8333333333333334,1.0,0.9090909090909091,0.875,80,0,16,288,
+payment,local,64,1.0,1.0,1.0,1.0,1.0,32,0,0,160,single_fault
+payment,local,64,1.0,0.75,1.0,0.8571428571428571,0.75,48,0,16,128,multi_fault

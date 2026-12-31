@@ -1,0 +1,19 @@
+{
+  "schema_version": "campaign-plan-v1",
+  "target_valid_trials": 400,
+  "rationale": "384-record balanced core (16 per executable scenario) plus 16 additional repetitions allocated evenly to the two cascading-failure cases and two telemetry-impairment cases, which are comparatively rare conditions and need more observations for scenario-specific analysis.",
+  "runs": [
+    {"run_number": 1, "split": "train"},
+    {"run_number": 2, "split": "train"},
+    {"run_number": 3, "split": "train"},
+    {"run_number": 4, "split": "test"}
+  ],
+  "scenario_repetitions_per_run": {
+    "EXP001": 4, "EXP002": 4, "EXP003": 4, "EXP004": 5,
+    "EXP005": 4, "EXP006": 4, "EXP007": 4, "EXP008": 4,
+    "EXP009": 4, "EXP010": 4, "EXP011": 4, "EXP012": 4,
+    "EXP013": 4, "EXP014": 5, "EXP015": 4, "EXP016": 4,
+    "EXP017": 4, "EXP018": 4, "EXP019": 4, "EXP020": 4,
+    "EXP021": 4, "EXP022": 4, "IMPAIR-01": 5, "IMPAIR-02": 5
+  }
+}

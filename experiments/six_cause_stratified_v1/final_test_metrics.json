@@ -1,0 +1,82 @@
+{
+  "experiment": "six_cause_stratified_five_fold_calibration",
+  "training_trials": 300,
+  "test_trials": 100,
+  "predictor_count": 174,
+  "selected_thresholds": {
+    "cause_inventory_error": 0.95,
+    "cause_inventory_intermittent_error": 0.81,
+    "cause_inventory_latency": 0.45,
+    "cause_payment_error": 0.75,
+    "cause_payment_intermittent_error": 0.75,
+    "cause_payment_latency": 0.5
+  },
+  "micro_precision": 1.0,
+  "micro_recall": 1.0,
+  "micro_f1": 1.0,
+  "macro_f1": 1.0,
+  "exact_match": 1.0,
+  "hamming_loss": 0.0,
+  "per_cause": {
+    "cause_inventory_error": {
+      "threshold": 0.95,
+      "TP": 5,
+      "FP": 0,
+      "FN": 0,
+      "TN": 95,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cause_inventory_intermittent_error": {
+      "threshold": 0.81,
+      "TP": 20,
+      "FP": 0,
+      "FN": 0,
+      "TN": 80,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cause_inventory_latency": {
+      "threshold": 0.45,
+      "TP": 21,
+      "FP": 0,
+      "FN": 0,
+      "TN": 79,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cause_payment_error": {
+      "threshold": 0.75,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "TN": 96,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cause_payment_intermittent_error": {
+      "threshold": 0.75,
+      "TP": 20,
+      "FP": 0,
+      "FN": 0,
+      "TN": 80,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cause_payment_latency": {
+      "threshold": 0.5,
+      "TP": 20,
+      "FP": 0,
+      "FN": 0,
+      "TN": 80,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  }
+}

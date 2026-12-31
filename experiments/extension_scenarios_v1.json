@@ -1,0 +1,368 @@
+[
+  {
+    "experiment_id": "EXT-01",
+    "name": "inventory_intermit_50_payment_low_latency",
+    "inventory_fault": "intermittent_error",
+    "inventory_delay_min": 0.0,
+    "inventory_delay_max": 0.0,
+    "payment_fault": "latency",
+    "payment_failure_rate": 0.3,
+    "expected_root_cause": "multiple",
+    "traffic_profile": {
+      "profile_id": "nominal_order_v2",
+      "duration_s": 60,
+      "warmup_s": 10,
+      "rate_rps": 1.0,
+      "max_in_flight": 4,
+      "client_timeout_s": 10.0,
+      "min_requests": 10
+    },
+    "expected_service_reachability": {
+      "order": {
+        "state": "reached",
+        "min_requests": 50
+      },
+      "inventory": {
+        "state": "reached",
+        "min_requests": 50
+      },
+      "payment": {
+        "state": "reached",
+        "min_requests": 10
+      }
+    },
+    "expected_order_status_codes": {
+      "allowed": [
+        200,
+        502
+      ],
+      "required": [],
+      "min_required_status_count": 1,
+      "min_attempts": 50,
+      "min_responses": 50,
+      "max_client_timeout_fraction": 0.1
+    },
+    "expected_service_status_classes": {
+      "inventory": [
+        2,
+        5
+      ],
+      "payment": [
+        2
+      ]
+    },
+    "validation": {
+      "min_requests_by_service": {
+        "order": 50,
+        "inventory": 50,
+        "payment": 10
+      },
+      "min_order_attempts": 50,
+      "min_order_responses": 50,
+      "scrape_coverage_min": 1.0,
+      "max_sample_age_s": 15,
+      "max_order_client_timeout_fraction": 0.1,
+      "telemetry_missing_metric_policy": "reject_unless_declared"
+    },
+    "telemetry_impairment": null,
+    "expected_downstream_statuses": {
+      "inventory": [
+        "200",
+        "503"
+      ],
+      "payment": [
+        "200"
+      ]
+    },
+    "expected_service_failure_rates": {
+      "inventory": 0.5,
+      "payment": 0.0
+    },
+    "protocol_version": "microservicerca-protocol-v2",
+    "inventory_failure_rate": 0.5,
+    "payment_delay_min": 0.2,
+    "payment_delay_max": 0.4,
+    "scenario_version": "protocol-v2",
+    "service_timeouts_s": {
+      "order_to_inventory": 3.0,
+      "order_to_payment": 3.0,
+      "collector_client": 10.0
+    },
+    "expected_telemetry": {
+      "order": {
+        "required_metrics": [
+          "request_count",
+          "http_request_count",
+          "avg_latency_s",
+          "error_count",
+          "error_ratio"
+        ],
+        "intentionally_impaired": []
+      },
+      "inventory": {
+        "required_metrics": [
+          "request_count",
+          "http_request_count",
+          "avg_latency_s",
+          "error_count",
+          "error_ratio"
+        ],
+        "intentionally_impaired": []
+      },
+      "payment": {
+        "required_metrics": [
+          "request_count",
+          "http_request_count",
+          "avg_latency_s",
+          "error_count",
+          "error_ratio"
+        ],
+        "intentionally_impaired": []
+      }
+    }
+  },
+  {
+    "experiment_id": "EXT-02",
+    "name": "inventory_intermit_70_payment_low_latency",
+    "inventory_fault": "intermittent_error",
+    "inventory_delay_min": 0.0,
+    "inventory_delay_max": 0.0,
+    "payment_fault": "latency",
+    "payment_failure_rate": 0.3,
+    "expected_root_cause": "multiple",
+    "traffic_profile": {
+      "profile_id": "nominal_order_v2",
+      "duration_s": 60,
+      "warmup_s": 10,
+      "rate_rps": 1.0,
+      "max_in_flight": 4,
+      "client_timeout_s": 10.0,
+      "min_requests": 10
+    },
+    "expected_service_reachability": {
+      "order": {
+        "state": "reached",
+        "min_requests": 50
+      },
+      "inventory": {
+        "state": "reached",
+        "min_requests": 50
+      },
+      "payment": {
+        "state": "reached",
+        "min_requests": 10
+      }
+    },
+    "expected_order_status_codes": {
+      "allowed": [
+        200,
+        502
+      ],
+      "required": [],
+      "min_required_status_count": 1,
+      "min_attempts": 50,
+      "min_responses": 50,
+      "max_client_timeout_fraction": 0.1
+    },
+    "expected_service_status_classes": {
+      "inventory": [
+        2,
+        5
+      ],
+      "payment": [
+        2
+      ]
+    },
+    "validation": {
+      "min_requests_by_service": {
+        "order": 50,
+        "inventory": 50,
+        "payment": 10
+      },
+      "min_order_attempts": 50,
+      "min_order_responses": 50,
+      "scrape_coverage_min": 1.0,
+      "max_sample_age_s": 15,
+      "max_order_client_timeout_fraction": 0.1,
+      "telemetry_missing_metric_policy": "reject_unless_declared"
+    },
+    "telemetry_impairment": null,
+    "expected_downstream_statuses": {
+      "inventory": [
+        "200",
+        "503"
+      ],
+      "payment": [
+        "200"
+      ]
+    },
+    "expected_service_failure_rates": {
+      "inventory": 0.7,
+      "payment": 0.0
+    },
+    "protocol_version": "microservicerca-protocol-v2",
+    "inventory_failure_rate": 0.7,
+    "payment_delay_min": 0.2,
+    "payment_delay_max": 0.4,
+    "scenario_version": "protocol-v2",
+    "service_timeouts_s": {
+      "order_to_inventory": 3.0,
+      "order_to_payment": 3.0,
+      "collector_client": 10.0
+    },
+    "expected_telemetry": {
+      "order": {
+        "required_metrics": [
+          "request_count",
+          "http_request_count",
+          "avg_latency_s",
+          "error_count",
+          "error_ratio"
+        ],
+        "intentionally_impaired": []
+      },
+      "inventory": {
+        "required_metrics": [
+          "request_count",
+          "http_request_count",
+          "avg_latency_s",
+          "error_count",
+          "error_ratio"
+        ],
+        "intentionally_impaired": []
+      },
+      "payment": {
+        "required_metrics": [
+          "request_count",
+          "http_request_count",
+          "avg_latency_s",
+          "error_count",
+          "error_ratio"
+        ],
+        "intentionally_impaired": []
+      }
+    }
+  },
+  {
+    "experiment_id": "EXT-03",
+    "name": "inventory_intermit_80_payment_low_latency",
+    "inventory_fault": "intermittent_error",
+    "inventory_delay_min": 0.0,
+    "inventory_delay_max": 0.0,
+    "payment_fault": "latency",
+    "payment_failure_rate": 0.3,
+    "expected_root_cause": "multiple",
+    "traffic_profile": {
+      "profile_id": "nominal_order_v2",
+      "duration_s": 60,
+      "warmup_s": 10,
+      "rate_rps": 1.0,
+      "max_in_flight": 4,
+      "client_timeout_s": 10.0,
+      "min_requests": 10
+    },
+    "expected_service_reachability": {
+      "order": {
+        "state": "reached",
+        "min_requests": 50
+      },
+      "inventory": {
+        "state": "reached",
+        "min_requests": 50
+      },
+      "payment": {
+        "state": "reached",
+        "min_requests": 10
+      }
+    },
+    "expected_order_status_codes": {
+      "allowed": [
+        200,
+        502
+      ],
+      "required": [],
+      "min_required_status_count": 1,
+      "min_attempts": 50,
+      "min_responses": 50,
+      "max_client_timeout_fraction": 0.1
+    },
+    "expected_service_status_classes": {
+      "inventory": [
+        2,
+        5
+      ],
+      "payment": [
+        2
+      ]
+    },
+    "validation": {
+      "min_requests_by_service": {
+        "order": 50,
+        "inventory": 50,
+        "payment": 10
+      },
+      "min_order_attempts": 50,
+      "min_order_responses": 50,
+      "scrape_coverage_min": 1.0,
+      "max_sample_age_s": 15,
+      "max_order_client_timeout_fraction": 0.1,
+      "telemetry_missing_metric_policy": "reject_unless_declared"
+    },
+    "telemetry_impairment": null,
+    "expected_downstream_statuses": {
+      "inventory": [
+        "200",
+        "503"
+      ],
+      "payment": [
+        "200"
+      ]
+    },
+    "expected_service_failure_rates": {
+      "inventory": 0.8,
+      "payment": 0.0
+    },
+    "protocol_version": "microservicerca-protocol-v2",
+    "inventory_failure_rate": 0.8,
+    "payment_delay_min": 0.2,
+    "payment_delay_max": 0.4,
+    "scenario_version": "protocol-v2",
+    "service_timeouts_s": {
+      "order_to_inventory": 3.0,
+      "order_to_payment": 3.0,
+      "collector_client": 10.0
+    },
+    "expected_telemetry": {
+      "order": {
+        "required_metrics": [
+          "request_count",
+          "http_request_count",
+          "avg_latency_s",
+          "error_count",
+          "error_ratio"
+        ],
+        "intentionally_impaired": []
+      },
+      "inventory": {
+        "required_metrics": [
+          "request_count",
+          "http_request_count",
+          "avg_latency_s",
+          "error_count",
+          "error_ratio"
+        ],
+        "intentionally_impaired": []
+      },
+      "payment": {
+        "required_metrics": [
+          "request_count",
+          "http_request_count",
+          "avg_latency_s",
+          "error_count",
+          "error_ratio"
+        ],
+        "intentionally_impaired": []
+      }
+    }
+  }
+]
