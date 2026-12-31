@@ -41,3 +41,9 @@ frontend/dist/
 # Local editor settings and backups
 .vscode/
 rev3_backups/
+
+# Local copies excluded from repository
+/....
+/experiments/MicroserviceRCA_Rev3_Update.zip
+/experiments/verify_model_bundle.htm
+/experiments/verify_model_bundle_files/
